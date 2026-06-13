@@ -338,6 +338,66 @@
       background: #0b2030; color: #e7fbff;
     }
     .empty-arguments { padding: 28px; border: 2px dashed #315267; color: var(--muted); text-align: center; }
+    .argument-archive {
+      margin-top: 22px; padding: 0;
+      border-color: #315267;
+    }
+    .argument-archive-toggle {
+      display: flex; align-items: center; justify-content: space-between; gap: 16px;
+      padding: 20px; cursor: pointer; list-style: none;
+    }
+    .argument-archive-toggle::-webkit-details-marker { display: none; }
+    .argument-archive-toggle::after {
+      content: "+"; color: var(--yellow); font-size: 1.5rem; font-weight: 950;
+    }
+    .argument-archive[open] > .argument-archive-toggle::after { content: "−"; }
+    .argument-archive-title { flex: 1; }
+    .argument-archive-title h3 { margin: 4px 0; }
+    .argument-archive-title .tiny { margin: 0; }
+    .argument-archive-content { padding: 0 20px 20px; }
+    .archive-total {
+      flex: 0 0 auto; padding: 8px 11px; border: 1px solid var(--green);
+      color: var(--green); background: #071321; font-size: .75rem; font-weight: 900;
+      text-transform: uppercase;
+    }
+    .argument-archive-list { display: grid; gap: 10px; }
+    .archive-thesis {
+      border: 2px solid #29495d; background: #081525;
+      box-shadow: 4px 4px 0 #030812;
+    }
+    .archive-thesis[open] { border-color: var(--blue); }
+    .archive-thesis summary {
+      display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 14px;
+      padding: 15px 16px; cursor: pointer; list-style: none;
+    }
+    .archive-thesis summary::-webkit-details-marker { display: none; }
+    .archive-thesis summary::before {
+      content: "+"; grid-column: 2; grid-row: 1 / span 2; color: var(--yellow);
+      font-size: 1.4rem; font-weight: 950;
+    }
+    .archive-thesis[open] summary::before { content: "−"; }
+    .archive-thesis-title { color: var(--ink); font-weight: 900; line-height: 1.35; }
+    .archive-thesis-meta { display: flex; gap: 7px; flex-wrap: wrap; margin-top: 8px; }
+    .archive-mini-count {
+      padding: 4px 7px; border: 1px solid currentColor; font-size: .68rem;
+      font-weight: 900; text-transform: uppercase;
+    }
+    .archive-mini-count.pro { color: var(--green); }
+    .archive-mini-count.contra { color: var(--red); }
+    .archive-thesis-body { padding: 0 16px 16px; }
+    .archive-arguments { display: grid; gap: 9px; margin-bottom: 13px; }
+    .archive-argument {
+      padding: 12px; border-left: 4px solid var(--blue); background: #0b2030;
+      overflow-wrap: anywhere;
+    }
+    .archive-argument.pro { border-color: var(--green); }
+    .archive-argument.contra { border-color: var(--red); }
+    .archive-argument-top {
+      display: flex; justify-content: space-between; align-items: center; gap: 10px;
+      margin-bottom: 7px;
+    }
+    .archive-argument p { margin: 5px 0 0; line-height: 1.5; }
+    .archive-empty { color: var(--muted); margin: 0 0 12px; }
 
     .daily-grid { display: grid; grid-template-columns: 1.1fr .9fr; gap: 20px; }
     .streak { color: var(--red); font-weight: 900; }
@@ -1034,6 +1094,80 @@
       }
       .module-card, .panel { animation: none; }
       .vocab-pools { grid-template-columns: 1fr; }
+      .shell { width: calc(100% - 16px); }
+      .topbar-inner { min-height: 64px; gap: 8px; }
+      .brand { gap: 8px; font-size: .82rem; letter-spacing: .04em; }
+      .brand-mark { width: 36px; height: 36px; }
+      .brand::after { font-size: .52rem; padding: 2px 4px; }
+      .mobile-menu { min-width: 76px; min-height: 42px; padding: 8px 10px; }
+      .nav {
+        top: 58px; left: 8px; right: 8px; z-index: 40;
+        flex-direction: column; align-items: stretch; gap: 5px;
+        max-height: calc(100vh - 76px); overflow-y: auto;
+      }
+      .nav button { width: 100%; min-height: 44px; text-align: left; padding: 11px 13px; }
+      main { padding: 22px 0 46px; }
+      .page-title { margin-bottom: 16px; }
+      .page-title h2, .section-head h2 {
+        font-size: clamp(2rem, 10.5vw, 3rem); line-height: 1.02;
+        overflow-wrap: anywhere;
+      }
+      .page-title p, .section-head p { font-size: .9rem; }
+      .trainer-layout { gap: 14px; }
+      .panel { padding: 16px; box-shadow: 5px 5px 0 #030812; }
+      .side-panel { order: 2; }
+      .scenario { padding: 17px; margin-bottom: 16px; }
+      .scenario h3 { font-size: 1.15rem; line-height: 1.35; overflow-wrap: anywhere; }
+      .scenario p { font-size: .87rem; }
+      .coach-step h3, .vocab-task h3, .question {
+        font-size: clamp(1.35rem, 7vw, 1.9rem); line-height: 1.18;
+      }
+      textarea, input { font-size: 16px; }
+      textarea { min-height: 180px; padding: 14px; }
+      .actions { display: grid; grid-template-columns: 1fr; gap: 9px; }
+      .actions .btn, .coach-step > .btn { width: 100%; min-height: 48px; }
+      .choice { min-height: 82px; padding: 15px; }
+      .checkline { padding: 12px; line-height: 1.45; }
+      .argument-reminder { padding: 13px; }
+      .argument-summary-head {
+        flex-direction: column; align-items: flex-start; gap: 10px;
+      }
+      .saved-argument { padding: 15px; box-shadow: 3px 3px 0 #030812; overflow-wrap: anywhere; }
+      .saved-argument-top, .archive-argument-top {
+        flex-direction: column; align-items: flex-start; gap: 7px;
+      }
+      .saved-model { padding: 11px; overflow-wrap: anywhere; }
+      .argument-archive { margin-top: 14px; padding: 0; }
+      .argument-archive-toggle {
+        flex-direction: column; align-items: flex-start; gap: 10px;
+        padding: 14px 44px 14px 14px; position: relative;
+      }
+      .argument-archive-toggle::after { position: absolute; right: 15px; top: 18px; }
+      .argument-archive-content { padding: 0 14px 14px; }
+      .archive-thesis summary {
+        grid-template-columns: minmax(0, 1fr) 24px; padding: 13px;
+      }
+      .archive-thesis-body { padding: 0 13px 13px; }
+      .archive-thesis-title { font-size: .9rem; }
+      .archive-argument { padding: 11px; }
+      .archive-thesis-body .btn { width: 100%; min-height: 48px; }
+      .flashcard { min-height: 260px; padding: 22px 16px; }
+      .flashcard .word { font-size: clamp(1.8rem, 10vw, 3rem); overflow-wrap: anywhere; }
+      .vocab-task { min-height: 260px; padding: 18px 14px; }
+      .sentence-example { padding: 12px; }
+      .status-readout-row { align-items: flex-start; }
+      .status-readout-row strong { max-width: 55%; overflow-wrap: anywhere; }
+      .route-stats { gap: 8px; }
+      .hero-actions { display: grid; grid-template-columns: 1fr; }
+      .hero-actions .btn { width: 100%; min-height: 48px; }
+      footer { padding: 22px 10px; font-size: .7rem; line-height: 1.5; }
+    }
+    @media (max-width: 430px) {
+      .match-columns { grid-template-columns: 1fr; }
+      .match-column + .match-column { margin-top: 10px; }
+      .argument-summary-counts { width: 100%; }
+      .argument-count { flex: 1; text-align: center; }
+      .route-stats { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -1149,6 +1283,7 @@
               <div class="actions">
                 <button class="btn btn-primary" id="checkTranslation">Prüfen</button>
                 <button class="btn btn-ghost" id="showTranslation">Lösung zeigen</button>
+                <button class="btn btn-secondary" id="acceptTranslation" hidden>Trotzdem gelten lassen</button>
                 <button class="btn btn-dark" id="nextTranslation" disabled>Nächste Vokabel</button>
               </div>
             </div>
@@ -1166,6 +1301,7 @@
               <div class="actions">
                 <button class="btn btn-primary" id="checkSentence">Satz prüfen</button>
                 <button class="btn btn-ghost" id="showSentenceModel">Mustersatz</button>
+                <button class="btn btn-secondary" id="acceptSentence" hidden>Trotzdem gelten lassen</button>
                 <button class="btn btn-dark" id="nextSentence" disabled>Nächste Aufgabe</button>
               </div>
             </div>
@@ -1304,6 +1440,20 @@
           <p class="tiny"><strong>Upgrade-Wörter:</strong><br>dar visibilidad · reducir prejuicios · comprender mejor · una vida digna · no por gusto, sino por necesidad</p>
         </aside>
       </div>
+      <details class="panel argument-archive" id="argumentArchivePanel">
+        <summary class="argument-archive-toggle">
+          <div class="argument-archive-title">
+            <span class="eyebrow">Local Memory</span>
+            <h3 id="argumentArchiveTitle">Dein Thesen-Speicher</h3>
+            <p class="tiny">Nur bei Bedarf öffnen, damit vor der Übung nichts vorweggenommen wird.</p>
+          </div>
+          <strong class="archive-total" id="argumentArchiveTotal">0 Argumente</strong>
+        </summary>
+        <div class="argument-archive-content">
+          <p class="tiny">Deine Argumente bleiben auf diesem Gerät gespeichert. Klappe eine These auf, um deine Pro- und Contra-Punkte später wieder durchzulesen.</p>
+          <div class="argument-archive-list" id="argumentArchive"></div>
+        </div>
+      </details>
     </section>
 
     <section class="view" id="exam">
@@ -1737,7 +1887,10 @@
     let vocabDeck = [...vocabulary].sort(() => Math.random() - .5), vocabIndex = 0;
     let vocabMode = "cards", matchSelection = {de:null, es:null}, matchPairsLeft = 0;
     let translationIndex = 0, sentenceIndex = 0, selectedSentenceChoice = 0;
-    let connectorIndex = 0, selectedSide = "", scenarioIndex = 0, examType = "resumen";
+    let translationOverridePoints = null, sentenceOverridePoints = null;
+    let connectorIndex = 0, selectedSide = "";
+    let scenarioIndex = Math.floor(Math.random() * argumentScenarios.length);
+    let argumentModuleOpened = false, examType = "resumen";
     let currentArgumentScore = 0, currentArgumentFeedback = "", argumentEvaluationAwarded = false;
 
     function saveState() {
@@ -1758,12 +1911,35 @@
       saveState();
     }
 
+    function acceptVocabOverride(buttonId, feedbackId, awardedPoints, targetPoints) {
+      if (awardedPoints === null) return null;
+      state.points += Math.max(0, targetPoints - awardedPoints);
+      state.correct++;
+      saveState();
+      const feedback = document.getElementById(feedbackId);
+      feedback.innerHTML += `<p class="tiny"><strong>Von dir als richtig bestätigt.</strong> Die Antwort zählt jetzt als korrekt.</p>`;
+      feedback.className = "feedback show good";
+      const button = document.getElementById(buttonId);
+      button.hidden = true;
+      button.disabled = true;
+      return null;
+    }
+
     function showView(id) {
+      const previousView = document.querySelector(".view.active")?.id;
       document.querySelectorAll(".view").forEach(v => v.classList.toggle("active", v.id === id));
       document.querySelectorAll(".nav button").forEach(b => b.classList.toggle("active", b.dataset.view === id));
       document.getElementById("nav").classList.remove("open");
       window.scrollTo({top:0, behavior:"smooth"});
       if (id === "progress") updateDashboard();
+      if (id === "argument") {
+        if (previousView !== "argument") {
+          if (argumentModuleOpened) selectRandomScenario();
+          argumentModuleOpened = true;
+          renderArgument();
+        }
+        renderArgumentArchive();
+      }
     }
 
     document.querySelectorAll("[data-view]").forEach(b => b.addEventListener("click", () => showView(b.dataset.view)));
@@ -1989,6 +2165,7 @@
 
     function renderTranslation() {
       const item = vocabDeck[translationIndex % vocabDeck.length];
+      translationOverridePoints = null;
       document.getElementById("translationPrompt").textContent = item.de;
       document.getElementById("translationInput").value = "";
       const feedback = document.getElementById("translationFeedback");
@@ -1996,6 +2173,8 @@
       feedback.textContent = "";
       document.getElementById("nextTranslation").disabled = true;
       document.getElementById("checkTranslation").disabled = false;
+      document.getElementById("acceptTranslation").hidden = true;
+      document.getElementById("acceptTranslation").disabled = false;
       setTimeout(() => document.getElementById("translationInput").focus(), 50);
     }
 
@@ -2003,9 +2182,11 @@
       const item = vocabDeck[translationIndex % vocabDeck.length];
       const result = compareVocabularyAnswer(item, document.getElementById("translationInput").value);
       const feedback = document.getElementById("translationFeedback");
+      document.getElementById("acceptTranslation").hidden = true;
       if (showOnly) {
         feedback.innerHTML = `<strong>Lösung:</strong> ${item.es}<br><span class="tiny">${item.ex}</span>`;
         feedback.className = "feedback show bad";
+        translationOverridePoints = null;
       } else if (result.status === "exact") {
         feedback.innerHTML = `<strong>Exakt richtig.</strong> ${item.ex}`;
         feedback.className = "feedback show good";
@@ -2014,6 +2195,8 @@
         feedback.innerHTML = `<strong>Fast, aber der Artikel fehlt.</strong> Bei Nomen gehört er zur Lernvokabel. Schreibe vollständig: <em>${item.es}</em><br><span class="tiny">${item.ex}</span>`;
         feedback.className = "feedback show bad";
         state.vocabDone++; state.totalVocab++; award(4, false);
+        translationOverridePoints = 4;
+        document.getElementById("acceptTranslation").hidden = false;
       } else if (result.status === "typo") {
         feedback.innerHTML = `<strong>Fast richtig: typischer Tippfehler.</strong> Gemeint war <em>${item.es}</em>. Achte noch einmal auf die genaue Schreibweise.<br><span class="tiny">${item.ex}</span>`;
         feedback.className = "feedback show good";
@@ -2022,12 +2205,17 @@
         feedback.innerHTML = `<strong>Noch nicht.</strong> Richtig wäre: <em>${item.es}</em><br><span class="tiny">${item.ex}</span>`;
         feedback.className = "feedback show bad";
         state.vocabDone++; state.totalVocab++; award(3, false);
+        translationOverridePoints = 3;
+        document.getElementById("acceptTranslation").hidden = false;
       }
       document.getElementById("nextTranslation").disabled = false;
       document.getElementById("checkTranslation").disabled = true;
     }
     document.getElementById("checkTranslation").onclick = () => checkTranslation(false);
     document.getElementById("showTranslation").onclick = () => checkTranslation(true);
+    document.getElementById("acceptTranslation").onclick = () => {
+      translationOverridePoints = acceptVocabOverride("acceptTranslation", "translationFeedback", translationOverridePoints, 10);
+    };
     document.getElementById("translationInput").addEventListener("keydown", event => {
       if (event.key === "Enter" && !document.getElementById("checkTranslation").disabled) checkTranslation(false);
     });
@@ -2069,6 +2257,7 @@
 
     function selectSentenceChoice(index) {
       selectedSentenceChoice = index;
+      sentenceOverridePoints = null;
       document.querySelectorAll(".sentence-example").forEach(button => {
         button.classList.toggle("selected", Number(button.dataset.sentenceChoice) === index);
       });
@@ -2078,10 +2267,13 @@
       document.getElementById("sentenceModel").innerHTML = "";
       document.getElementById("nextSentence").disabled = true;
       document.getElementById("checkSentence").disabled = false;
+      document.getElementById("acceptSentence").hidden = true;
+      document.getElementById("acceptSentence").disabled = false;
     }
 
     function renderSentence() {
       const item = vocabDeck[sentenceIndex % vocabDeck.length];
+      sentenceOverridePoints = null;
       const choices = sentenceChoices(item);
       selectedSentenceChoice = Math.min(selectedSentenceChoice, choices.length - 1);
       document.getElementById("sentenceExamples").innerHTML = choices.map((choice, index) =>
@@ -2096,6 +2288,8 @@
       document.getElementById("sentenceModel").innerHTML = "";
       document.getElementById("nextSentence").disabled = true;
       document.getElementById("checkSentence").disabled = false;
+      document.getElementById("acceptSentence").hidden = true;
+      document.getElementById("acceptSentence").disabled = false;
     }
 
     function hasSpanishVerb(text) {
@@ -2160,12 +2354,17 @@
         feedback.innerHTML = `<strong>Grammatikhinweise:</strong> ${tips.join(" ")}`;
         feedback.className = "feedback show bad";
         award(3, false);
+        sentenceOverridePoints = 3;
+        document.getElementById("acceptSentence").hidden = false;
       }
       state.vocabDone++; state.totalVocab++; saveState();
       showSentenceModel();
       document.getElementById("checkSentence").disabled = true;
     };
     document.getElementById("showSentenceModel").onclick = showSentenceModel;
+    document.getElementById("acceptSentence").onclick = () => {
+      sentenceOverridePoints = acceptVocabOverride("acceptSentence", "sentenceFeedback", sentenceOverridePoints, 12);
+    };
     document.getElementById("nextSentence").onclick = () => { sentenceIndex++; selectedSentenceChoice = 0; renderSentence(); };
 
     document.getElementById("shuffleVocab").onclick = () => {
@@ -2214,6 +2413,14 @@
     function showCoachStep(step) {
       document.querySelectorAll(".coach-step").forEach(s => s.classList.toggle("active", s.dataset.step === String(step)));
     }
+    function selectRandomScenario() {
+      if (argumentScenarios.length < 2) return scenarioIndex;
+      const previousIndex = scenarioIndex;
+      do {
+        scenarioIndex = Math.floor(Math.random() * argumentScenarios.length);
+      } while (scenarioIndex === previousIndex);
+      return scenarioIndex;
+    }
     function argumentCollectionKey() {
       return `scenario-${scenarioIndex % argumentScenarios.length}`;
     }
@@ -2233,6 +2440,64 @@
         "&":"&amp;", "<":"&lt;", ">":"&gt;", '"':"&quot;", "'":"&#039;"
       })[character]);
     }
+    function renderArgumentArchive() {
+      const archive = document.getElementById("argumentArchive");
+      if (!archive) return;
+      const total = argumentScenarios.reduce((sum, scenario, index) => {
+        const collection = state.argumentCollections[`scenario-${index}`];
+        return sum + (Array.isArray(collection) ? collection.length : 0);
+      }, 0);
+      document.getElementById("argumentArchiveTotal").textContent = `${total} ${total === 1 ? "Argument" : "Argumente"}`;
+      archive.innerHTML = argumentScenarios.map((scenario, index) => {
+        const collection = Array.isArray(state.argumentCollections[`scenario-${index}`])
+          ? state.argumentCollections[`scenario-${index}`]
+          : [];
+        const proCount = collection.filter(argument => argument.side === "pro").length;
+        const contraCount = collection.filter(argument => argument.side === "contra").length;
+        const savedArguments = collection.length
+          ? `<div class="archive-arguments">${collection.map((argument, argumentIndex) => `
+              <article class="archive-argument ${argument.side}">
+                <div class="archive-argument-top">
+                  <span class="side-badge ${argument.side}">${argument.side}</span>
+                  <span class="tiny">Argument ${argumentIndex + 1}</span>
+                </div>
+                <p class="tiny"><strong>Deutsche Idee:</strong> ${escapeHtml(argument.germanIdea)}</p>
+                <p><strong>Spanisch:</strong> ${escapeHtml(argument.finalText)}</p>
+              </article>
+            `).join("")}</div>`
+          : `<p class="archive-empty">Zu dieser These hast du noch kein Argument gespeichert.</p>`;
+        return `
+          <details class="archive-thesis">
+            <summary>
+              <div>
+                <div class="archive-thesis-title">${escapeHtml(scenario.title)}</div>
+                <div class="archive-thesis-meta">
+                  <span class="archive-mini-count pro">${proCount} Pro</span>
+                  <span class="archive-mini-count contra">${contraCount} Contra</span>
+                </div>
+              </div>
+            </summary>
+            <div class="archive-thesis-body">
+              ${savedArguments}
+              <button class="btn btn-ghost" data-open-thesis="${index}">
+                ${collection.length ? "Vollständige Argumenttafel öffnen" : "Argument zu dieser These erstellen"}
+              </button>
+            </div>
+          </details>`;
+      }).join("");
+      archive.querySelectorAll("[data-open-thesis]").forEach(button => {
+        button.onclick = () => {
+          scenarioIndex = Number(button.dataset.openThesis);
+          const hasSavedArguments = currentArgumentCollection().length > 0;
+          renderArgument();
+          if (hasSavedArguments) {
+            renderArgumentCollection();
+            showCoachStep(6);
+          }
+          document.querySelector("#argument .trainer-layout").scrollIntoView({behavior:"smooth", block:"start"});
+        };
+      });
+    }
     function renderArgument() {
       const s = argumentScenarios[scenarioIndex % argumentScenarios.length];
       document.getElementById("argTitle").textContent = s.title;
@@ -2250,6 +2515,7 @@
       currentArgumentFeedback = "";
       argumentEvaluationAwarded = false;
       showCoachStep(1);
+      renderArgumentArchive();
     }
     function renderArgumentCollection() {
       const collection = currentArgumentCollection();
@@ -2288,12 +2554,14 @@
         finalText:finalText.trim(),
         model:argumentVariant("models", selectedSide),
         upgrade:argumentVariant("upgrades", selectedSide),
-        score:currentArgumentScore
+        score:currentArgumentScore,
+        savedAt:new Date().toISOString()
       });
       state.argumentsDone++;
       state.totalArguments++;
       award(finalText.trim() !== originalText ? 12 : 7, true);
       renderArgumentCollection();
+      renderArgumentArchive();
       showCoachStep(6);
     }
     document.querySelectorAll("[data-side]").forEach(btn => btn.onclick = () => {
@@ -2360,7 +2628,7 @@
     };
     document.getElementById("addArgumentSameThesis").onclick = () => renderArgument();
     document.getElementById("nextThesis").onclick = () => {
-      scenarioIndex++;
+      selectRandomScenario();
       renderArgument();
     };
 
